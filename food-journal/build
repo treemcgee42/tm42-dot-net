@@ -12,13 +12,17 @@ def top_boilerplate(title: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>
-{title}
+Food journal {title}
 </title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../food-journal-style.css">
 </head>
 
 <body>
 <article>
+
+<h1>
+Food journal {title}
+</h1>
 """
 
 def bottom_boilerplate() -> str:
@@ -38,6 +42,11 @@ Varun Malladi<br />
 </html>
 """
 
+def handle_img(img_child):
+	print("<figure>")
+	print(ET.tostring(img_child, encoding="unicode", method="html"))
+	print("</figure>")
+
 # --------------------------------------------------------------------------------------------------
 
 def parse_args():
@@ -53,6 +62,9 @@ def main():
 	date = root.attrib["date"]
 	print(top_boilerplate(date))
 	for child in root:
+		if child.tag == "img":
+			handle_img(child)
+			continue
 		print(ET.tostring(child, encoding="unicode", method="html"))
 	print(bottom_boilerplate())
 	
