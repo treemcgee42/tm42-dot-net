@@ -1,0 +1,118 @@
+:root {
+    --background: #101310;
+    --foreground: #d9ddd3;
+    --phosphor:   #a5b58a;
+    --amber:      #e7a45a;
+    --border:     #83916c;
+    --muted:      #83917f;
+    --rule:       #424b3d;
+
+    --mono: "IBM Plex Mono", monospace;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.65;
+
+    max-width: 720px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Common archive entry */
+
+.entry {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    scroll-margin-top: 2rem;
+}
+
+.entry-meta,
+.entry footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.entry-meta {
+    color: var(--phosphor);
+    margin-bottom: 1.5rem;
+}
+
+.entry h2 {
+    color: var(--amber);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.entry footer {
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.entry .status {
+    color: var(--amber);
+}
+
+.entry .serial {
+    color: inherit;
+    text-decoration: none;
+}
+
+.entry .serial:hover {
+    text-decoration: underline;
+}
+
+/* Facility-specific styling */
+
+.facility .designation {
+    display: block;
+    color: var(--phosphor);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+}
+
+.facility header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1rem;
+}
+
+.facility blockquote {
+    color: var(--phosphor);
+    font-style: italic;
+    margin: 1.5rem 0;
+}
+
+/* Investigation-specific styling */
+
+.investigation {
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+}
+
+.investigation p {
+    margin: 1.25rem 0;
+}
+
+.investigation h3 {
+    color: var(--phosphor);
+    font-size: 1.1rem;
+}

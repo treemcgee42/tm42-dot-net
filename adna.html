@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- needed for mobile to not render super zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adna</title>
+  <link rel="stylesheet" href="adna.css">
+</head>
+<body>
+
+<!--- WHY ISAS AREN'T MIMD-AWARE ------------------------------------>
+
+<!--- SELECTIVELY SHARED HEAP --------------------------------------->
+
+<article class="entry investigation" id="shared-heap">
+<header>
+  <div class="entry-meta">
+    <span class="classification">ADNA / MEMO</span>
+    <span class="serial">002</span>
+  </div>
+  <h2>Selectively shared heap</h2>
+</header>
+
+<p>
+Heap memory between execution contexts--let's call them fibers--is
+typically either shared or isolated. In fact, the choice of
+terminology typically connotates this choice, as well as the method
+of scheduling:
+</p>
+<ul>
+  <li>
+    <em>Fibers</em> suggest shared heap, cooperatively scheduled.
+  </li>
+  <li>
+    <em>Threads</em> suggest shared heap, preemptively scheduled.
+  </li>
+  <li>
+    <em>Processes</em> suggest isolated heap, preemptively scheduled.
+  </li>
+  <li>
+    <em>Actors</em> suggest isolated heaps, preemptively scheduled.
+  </li>
+</ul>
+<p>
+That's not a hard and fast rule, just a vibe. It's maybe worth
+observing, as a curiosity, that there are also connotations on
+resource expense; e.g. creating a process sounds more expensive than
+instantiating a new actor.
+</p>
+
+<p>
+Shared heaps require the programmer (and perhaps type checker) to take
+extra care when using shared memory. While static analysis may be able
+to pin down exactly what memory is shared between fibers, this is not
+always so apparent to the programmer.
+</p>
+
+<p>
+Nonetheless, the performace benefits of shared memory can be 
+indispensible. (I should provide an example...)
+</p>
+
+<p>
+We propose an model where fiber heaps are isolated by defult, but
+where select memory can be shared with other fibers.
+</p>
+
+<h3>Shared heaps and the distributed computing abstraction</h3>
+
+<p>
+The "distributed computing abstraction" refers roughly to the
+development of models of computation--like fibers--that are equally
+sensible whether the abstraction cohabitate on the same machine or are
+distributed across several machines.
+<p>
+
+<p>
+Shared heaps, by their nature, typically stratify the abstraction. For
+fibers to share memory, in a "literal" sense (though "literal" is 
+rather imprecise verbiage), they necessarily must exist in the same 
+e.g. Unix process. The OS must present them with the same heap. As a 
+result, the two fundamental Unix multitasking primitives--threads and
+processes--scale differently. It makes sense for two processes to work
+on the same task but live on different machines. That doesn't make as 
+much sense for threads.
+</p>
+
+<p>
+Essentially, heap sharing is a <em>transport mechanism</em>. Threads
+are arguably introducing a distinct multitasking abstraction when
+what's really unique about them is the transport mechanism. Processes
+on the other hand are conceptually agnostic of transport mechanism:
+they can communicate through any number of ways (pipes, sockets,
+etc.). Indeed, one could imagine a mechanism by which the OS can be
+requested to share heap pages between two processes, at which point
+you've essentially reinvented threads.
+</p>
+
+<p>
+To me it's just a little inelegant that we need two multiasking
+abstractions (threads and processes) and only one scales to
+distributed systems.
+</p>
+
+<h3>Semantics and transport</h3>
+
+<p>
+What do we really mean by "shared heap"? At a high level we mean that
+one fiber's modification to the shared memory is observable by other
+fibers. But as mentioned above, we typically have a particular
+transport mechanism in mind; we might be surprised if, for example,
+each fiber was holding their own copy of the memory and some third
+party was synchronizing their values somehow.
+</p>
+
+<p>
+The former property, having certain memory transparently observable
+by multiple fibers, is useful in its own right. That's the abstraction
+we should be backing into our fiber model. The choice of transport is
+configurable. Certainly there are scenarios where performance demands
+the transport be OS-level shared memory. But if performance is not 
+critical, flexibility in the transport layer allows creater system
+flexibility (e.g. fibers sharing memory across a network).
+</p>
+
+<h3>Atomicity, multiple writers</h3>
+
+<p>
+With OS-level shared memory, both reading and writing shared memory
+require synchronization. For reading, this prevents one fiber from
+reading the memory while another fiber is in the middle of updating
+it. For writing, we should not have two fibers writing to the same
+memory at the same time. In our generalized shared memory model, we
+have to be careful. This will be explored in a dedicated note.
+</p>
+
+<footer>
+  <time datetime="2026-12-11">2026.12.09</time>
+  <span class="status">*scratch*</span>
+</footer>
+</article>
+
+<!-- DEEP TIME ------------------------------------------------------>
+
+<article class="entry facility" id="deep-time">
+<header>
+  <div class="entry-meta">
+    <span class="classification">ADNA / FACILITY</span>
+    <span class="serial">001</span>
+  </div>
+  <h2>Deep Time</h2>
+  <span class="designation">D/TIME</span>
+</header>
+
+<blockquote>
+The world nourished me with her time. Time taken. The things around me
+step in quanta of movement. I dance.
+</blockquote>
+
+<p>
+A thread may request the scheduler to place it <em>deep time</em>,
+wherein it will be extremely prioritized. Other threads will run at
+reduced allocation.
+</p>
+
+<footer>
+  <time datetime="2026-12-09">2026.12.09</time>
+  <span class="status">Stub</span>
+</footer>
+</article>
+  
+</body>
+</html>
