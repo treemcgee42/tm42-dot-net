@@ -32,6 +32,8 @@ def export_article(source: Path) -> str:
             )
             element.set("class", " ".join(filter(None, (element.get("class"), kind))))
             element.tag = "section"
+            if kind == "proof":
+                etree.SubElement(element, "span", {"class": "qed"}).text = "■"
         elif element.tag in ("m", "eq"):
             if len(element) or not element.text or not element.text.strip():
                 raise ValueError(f"line {element.sourceline}: <{element.tag}> needs TeX text")

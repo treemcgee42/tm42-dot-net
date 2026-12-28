@@ -33,6 +33,10 @@ h1, h2, h3 {
 	font-style: italic;
 }
 
+.qed {
+	margin-inline-start: 0.35em;
+}
+
 .display-equation {
 	margin-block: 0.6em;
 	padding-block: 0.15em;
