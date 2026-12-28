@@ -26,14 +26,24 @@ def export_article(source: Path) -> str:
         raise ValueError("math-article requires a title")
 
     for element in list(root.iterdescendants()):
-        if element.tag in ("definition", "proposition", "def", "prop", "proof"):
-            kind = {"def": "definition", "prop": "proposition"}.get(
-                element.tag, element.tag
-            )
+        if element.tag == "section" and "title" in element.attrib:
+            heading = etree.Element("h2")
+            heading.text = element.attrib.pop("title")
+            heading.tail = element.text
+            element.text = None
+            element.insert(0, heading)
+        elif element.tag in ("definition", "proposition", "theorem", "proof"):
+            kind = element.tag
             element.set("class", " ".join(filter(None, (element.get("class"), kind))))
             element.tag = "section"
             if kind == "proof":
                 etree.SubElement(element, "span", {"class": "qed"}).text = "■"
+            elif kind == "theorem":
+                label = etree.Element("strong")
+                label.text = "Theorem."
+                label.tail = " " + (element.text or "")
+                element.text = None
+                element.insert(0, label)
         elif element.tag in ("m", "eq"):
             if len(element) or not element.text or not element.text.strip():
                 raise ValueError(f"line {element.sourceline}: <{element.tag}> needs TeX text")

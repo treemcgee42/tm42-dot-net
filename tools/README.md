@@ -23,6 +23,9 @@ Place XML math essays in `essays/math/`. Make writes their HTML to `out/essays/m
 ```
 
 Use `m` for inline TeX and `eq` for display TeX. Use `definition`,
-`proposition`, and `proof` for mathematical sections. XML escaping still
+`proposition`, `theorem`, and `proof` for mathematical sections. XML escaping still
 applies inside TeX, so write `&lt;` and `&amp;` for literal less-than signs
 and ampersands.
+
+Use `<section title="The outer structure">` to group content under a visible
+second-level heading.
