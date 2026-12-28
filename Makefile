@@ -8,12 +8,17 @@ JOURNAL := $(wildcard food-journal/*.xml)
 JOURNAL_OUT := $(patsubst food-journal/%.xml,out/food-journal/%.html,$(JOURNAL))
 ESSAYS := $(wildcard essays/*.html)
 ESSAYS_OUT := $(patsubst essays/%.html,out/essays/%.html,$(ESSAYS))
+MATH_ESSAYS := $(wildcard essays/math/*.xml)
+MATH_ESSAYS_OUT := $(patsubst %.xml,out/%.html,$(MATH_ESSAYS))
+MATH_EXPORTER := tools/math_exporter.py
+UV ?= uv
 IMAGES := $(wildcard images/*)
 IMAGES_OUT := $(patsubst images/%,out/images/%,$(IMAGES))
 
 .PHONY: all
+.DELETE_ON_ERROR:
 
-all: $(ROOT_HTML_OUT) $(ROOT_CSS_OUT) $(JOURNAL_OUT) $(ESSAYS_OUT) $(IMAGES_OUT)
+all: $(ROOT_HTML_OUT) $(ROOT_CSS_OUT) $(JOURNAL_OUT) $(ESSAYS_OUT) $(MATH_ESSAYS_OUT) $(IMAGES_OUT)
 
 $(ROOT_HTML_OUT): out/%.html: %.html
 	mkdir -p out
@@ -31,6 +36,10 @@ $(ESSAYS_OUT): out/essays/%.html: essays/%.html
 	mkdir -p out/essays
 	cp $< $@
 	
+out/essays/math/%.html: essays/math/%.xml $(MATH_EXPORTER) | out/math_style.css
+	mkdir -p "$(@D)"
+	$(UV) run --script "$(MATH_EXPORTER)" "$<" > "$@"
+
 $(IMAGES_OUT): out/images/%: images/%
 	mkdir -p out/images
 	cp $< $@

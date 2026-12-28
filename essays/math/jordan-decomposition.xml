@@ -1,0 +1,26 @@
+<math-article version="1" title="Jordan decomposition">
+
+<definition>
+Suppose
+<eq>
+m_T(x) = \prod_x (x-\lambda)^{k_\lambda}.
+</eq>
+Define
+<eq>
+p_\lambda(x) \coloneqq \prod_{\mu\neq\lambda} (x-\mu)^{k_\mu}.
+</eq>
+</definition>
+
+<proposition>
+<m>p_\lambda(T)V\subset V_\lambda</m>. So it makes sense to write
+<eq>
+p_\lambda(T): V \to V_\lambda.
+</eq>
+</proposition>
+<proof>
+By assumption, for any <m>v\in V</m>, <m>m_T(T)v = 0</m>. Note 
+<m>m_T(T)=(T-\lambda)^{k_\lambda}p_\lambda(T)</m>, hence 
+<m>p_\lambda(T)v\in\ker(T-\lambda)^{k_\lambda}=V_\lambda</m>.
+</proof>
+
+</math-article>
