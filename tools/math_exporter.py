@@ -26,22 +26,36 @@ def export_article(source: Path) -> str:
     if not title or not title.strip():
         raise ValueError("math-article requires a title")
 
+    section_numbers = {}
+    statement_counts = {None: 0}
     for element in list(root.iterdescendants()):
         if element.tag == "section" and "title" in element.attrib:
+            section_number = len(section_numbers) + 1
+            section_numbers[element] = section_number
+            statement_counts[element] = 0
             heading = etree.Element("h2")
-            heading.text = element.attrib.pop("title")
+            heading.text = f"{section_number}. {element.attrib.pop('title')}"
             heading.tail = element.text
             element.text = None
             element.insert(0, heading)
         elif element.tag in ("definition", "proposition", "theorem", "proof"):
             kind = element.tag
-            element.set("class", " ".join(filter(None, (element.get("class"), kind))))
+            css_class = "proof" if kind == "proof" else "math-statement"
+            element.set("class", " ".join(filter(None, (element.get("class"), css_class))))
             element.tag = "section"
             if kind == "proof":
                 etree.SubElement(element, "span", {"class": "qed"}).text = "■"
-            elif kind == "theorem":
+            else:
+                section = next(
+                    (ancestor for ancestor in element.iterancestors() if ancestor in section_numbers),
+                    None,
+                )
+                statement_counts[section] += 1
+                number = str(statement_counts[section])
+                if section is not None:
+                    number = f"{section_numbers[section]}.{number}"
                 label = etree.Element("strong")
-                label.text = "Theorem."
+                label.text = f"{kind.capitalize()} {number}."
                 label.tail = " " + (element.text or "")
                 element.text = None
                 element.insert(0, label)

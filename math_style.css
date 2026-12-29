@@ -14,18 +14,8 @@ h1, h2, h3 {
 	line-height: 1.2;
 }
 
-.definition, .proposition, .theorem, .proof {
+.math-statement, .proof {
 	margin-block: 1.25em;
-}
-
-.definition::before {
-	content: "Definition. ";
-	font-weight: bold;
-}
-
-.proposition::before {
-	content: "Proposition. ";
-	font-weight: bold;
 }
 
 .proof::before {

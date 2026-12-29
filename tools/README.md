@@ -28,4 +28,7 @@ applies inside TeX, so write `&lt;` and `&amp;` for literal less-than signs
 and ampersands.
 
 Use `<section title="The outer structure">` to group content under a visible
-second-level heading.
+numbered heading. Definitions, propositions, and theorems share a counter
+within their nearest titled section. For example, the first statement in
+section 2 could be “Proposition 2.1.” Statements outside titled sections
+share a separate sequence starting at 1. Proofs are unnumbered.
