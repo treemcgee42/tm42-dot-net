@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 520 520" width="520" height="520"
+     role="img" aria-labelledby="title description">
+  <title id="title">Radial diagram of nilpotent chains</title>
+  <desc id="description">
+    Seven nilpotent chains of lengths four, three, two, four, one, two,
+    and three meet at the zero vector. The highlighted chain begins at v,
+    and each inward arrow represents the application of N. Nested shaded
+    disks indicate successive levels of the kernel filtration.
+  </desc>
+  <defs>
+    <marker id="inward-arrow" markerUnits="userSpaceOnUse"
+            markerWidth="7" markerHeight="7" refX="6.5" refY="3.5"
+            orient="auto">
+      <path d="M 0 0.5 L 6.5 3.5 L 0 6.5 Z" fill="#a3442c"/>
+    </marker>
+  </defs>
+  <style>
+    .depth-guide {
+      fill: #829ab0;
+      fill-opacity: 0.105;
+      stroke: #a5adb6;
+      stroke-width: 0.8;
+      stroke-dasharray: 2 5;
+    }
+    .chain-line {
+      stroke: #a5adb6;
+      stroke-width: 1.05;
+      stroke-linecap: round;
+    }
+    .vector { fill: #26323c; }
+    .chain-top {
+      fill: none;
+      stroke: #26323c;
+      stroke-width: 1.3;
+    }
+    .highlight-vector { fill: #a3442c; }
+    .highlight-top {
+      fill: none;
+      stroke: #a3442c;
+      stroke-width: 1.5;
+    }
+    .highlight-arrow {
+      stroke: #a3442c;
+      stroke-width: 1.45;
+      stroke-linecap: round;
+      marker-end: url(#inward-arrow);
+    }
+    .zero { fill: #26323c; }
+    .label {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      fill: #26323c;
+    }
+    .chain-label {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-style: italic;
+      fill: #a3442c;
+    }
+    .kernel-label {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-style: italic;
+      fill: #4c5965;
+    }
+  </style>
+
+  <!-- One unit of nilpotent depth corresponds to 48 SVG units.
+       For K_i, the represented subspace is the span of all vectors
+       at depth <= i, not the interior of the guide in literal space. -->
+  <g transform="translate(260 260)">
+    <g id="depth-guides">
+      <circle id="K4" class="depth-guide" r="192"/>
+      <circle id="K3" class="depth-guide" r="144"/>
+      <circle id="K2" class="depth-guide" r="96"/>
+      <circle id="K1" class="depth-guide" r="48"/>
+    </g>
+
+    <!-- Rotate a chain group to move it around the diagram.
+         Add or remove a vector at x = 48, 96, 144, 192, ... to
+         change its length; move the endpoint and chain-top accordingly.
+         Every group has the same local coordinate system. -->
+    <g id="chain-1" transform="rotate(-90)">
+      <!-- N maps each vector to the next vector inward, and finally to 0. -->
+      <line class="highlight-arrow" x1="183" x2="151"/>
+      <line class="highlight-arrow" x1="138" x2="103"/>
+      <line class="highlight-arrow" x1="90" x2="55"/>
+      <line class="highlight-arrow" x1="42" x2="8"/>
+      <circle class="highlight-vector" cx="48" r="4"/>
+      <circle class="highlight-vector" cx="96" r="4"/>
+      <circle class="highlight-vector" cx="144" r="4"/>
+      <circle class="highlight-vector" cx="192" r="4"/>
+      <circle class="highlight-top" cx="192" r="7.5"/>
+    </g>
+
+    <g id="chain-2" transform="rotate(-38.57)">
+      <line class="chain-line" x2="144"/>
+      <circle class="vector" cx="48" r="3.6"/>
+      <circle class="vector" cx="96" r="3.6"/>
+      <circle class="vector" cx="144" r="3.6"/>
+      <circle class="chain-top" cx="144" r="7.0"/>
+    </g>
+
+    <g id="chain-3" transform="rotate(12.86)">
+      <line class="chain-line" x2="96"/>
+      <circle class="vector" cx="48" r="3.6"/>
+      <circle class="vector" cx="96" r="3.6"/>
+      <circle class="chain-top" cx="96" r="7.0"/>
+    </g>
+
+    <g id="chain-4" transform="rotate(64.29)">
+      <line class="chain-line" x2="192"/>
+      <circle class="vector" cx="48" r="3.6"/>
+      <circle class="vector" cx="96" r="3.6"/>
+      <circle class="vector" cx="144" r="3.6"/>
+      <circle class="vector" cx="192" r="3.6"/>
+      <circle class="chain-top" cx="192" r="7.0"/>
+    </g>
+
+    <g id="chain-5" transform="rotate(115.71)">
+      <line class="chain-line" x2="48"/>
+      <circle class="vector" cx="48" r="3.6"/>
+      <circle class="chain-top" cx="48" r="7.0"/>
+    </g>
+
+    <g id="chain-6" transform="rotate(167.14)">
+      <line class="chain-line" x2="96"/>
+      <circle class="vector" cx="48" r="3.6"/>
+      <circle class="vector" cx="96" r="3.6"/>
+      <circle class="chain-top" cx="96" r="7.0"/>
+    </g>
+
+    <g id="chain-7" transform="rotate(218.57)">
+      <line class="chain-line" x2="144"/>
+      <circle class="vector" cx="48" r="3.6"/>
+      <circle class="vector" cx="96" r="3.6"/>
+      <circle class="vector" cx="144" r="3.6"/>
+      <circle class="chain-top" cx="144" r="7.0"/>
+    </g>
+
+    <circle class="zero" r="4.4"/>
+    <g id="labels">
+      <text class="label" x="10" y="13">0</text>
+      <text class="chain-label" x="0" y="-207" text-anchor="middle">v</text>
+      <text class="chain-label" x="10" y="-163">N</text>
+      <text class="chain-label" x="10" y="-115">N</text>
+      <text class="chain-label" x="10" y="-67">N</text>
+      <text class="chain-label" x="10" y="-19">N</text>
+      <!-- Kernel labels sit in the corresponding nested shaded regions. -->
+      <text class="kernel-label" x="-23" y="23" text-anchor="middle">K<tspan font-size="10" baseline-shift="sub">1</tspan></text>
+      <text class="kernel-label" x="-57" y="48" text-anchor="middle">K<tspan font-size="10" baseline-shift="sub">2</tspan></text>
+      <text class="kernel-label" x="-95" y="77" text-anchor="middle">K<tspan font-size="10" baseline-shift="sub">3</tspan></text>
+      <text class="kernel-label" x="-134" y="106" text-anchor="middle">K<tspan font-size="10" baseline-shift="sub">4</tspan></text>
+    </g>
+  </g>
+</svg>

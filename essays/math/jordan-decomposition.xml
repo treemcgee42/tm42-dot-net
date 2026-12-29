@@ -1,7 +1,39 @@
 <math-article version="1" title="Jordan decomposition">
 
+<section title="Introduction">
+
 <p>
-The lede:
+I learned Jordan decomposition in high school, early in my
+mathematical journey. At that point it was a confusing, complicated
+annoyance. I hardly cared about eigenvectors and diagonalization, and
+here come generalized eigenvectors to confound the whole thing!
+Perhaps through my own apprehension and/or choice of electives in
+college, I never revisited this theory, even as I took courses
+in Hilbert spaces and functional analysis.
+</p>
+
+<p>
+I've come to view Jordan decomposition as a remarkably deep yet 
+accessible example of the structure of finitely-generated modules.
+Indeed, it was my commutative algebra background that I drew on,
+intuition I richened, through this exploration.
+</p>
+
+<p>
+This whole investigative direction was in response to two questions:
+What do we mean by "a" spectral theorem? And, what the fuck is a
+nilpotent, really?
+</p>
+
+<p>
+I won't answer these questions exhaustively, in this article or the
+next. I will try. The purpose of the article before you is to prove
+the usual (finite-dimensional, complex) Jordan decomposition in
+"modern" mathematical language. Apologies for the connotation; we
+will investigate extensions, including the realization via Jordan 
+normal form, in dedicated articles. There's really a lot in the way
+of extensions and intuition, so I figured it best to keep the scope
+here self-contained on the main decomposition theorem itself:
 </p>
 
 <theorem>
@@ -9,17 +41,16 @@ There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 <eq>
   V_T \cong 
   \bigoplus\limits_\lambda 
-  \bigoplus\limits_{i=1}^{k_\lambda}
+  \bigoplus\limits_{i=1}^{r_\lambda}
   \frac{\mathbb{C}[x]}{(x-\lambda)^{l_{\lambda,i}}}.
 </eq>
 </theorem>
 
 <p>
 This notation will be explained more below, but the outer
-sum is over the eigenvectors, <m>k_\lambda</m> is the nilpotency
-index / degree of the corresponding factor in the minimal
-polynomial, and <m>l_{\lambda,i}</m> is the number of linearly
-independent chains of length <m>i</m>.
+sum is over the eigenvalues. For each <m>\lambda</m>, <m>r_\lambda</m>
+is the dimension of the eigenspace and the number of chains, and
+<m>l_{\lambda,i}</m> is the length of the <m>i</m>th chain.
 </p>
 
 <p>
@@ -34,16 +65,18 @@ There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 </eq>
 </theorem>
 
+</section> 			<!-- Introduction -->
+
 <section title="Preliminaries">
 
 <p>
 All vector spaces are finite dimensional and complex. We will use
-the term "operator" to refer to linear endomorphisms on such a 
+the term "operator" to refer to linear endomorphisms of such a
 space, i.e. linear maps from the space to itself.
 </p>
 
 <definition>
-Given an operator <m>T</m> vector space <m>V</m>, let <m>V_T</m>
+Given an operator <m>T</m> on a vector space <m>V</m>, let <m>V_T</m>
 denote <m>V</m> equipped with the standard <m>\mathbb{C}[x]</m>-module
 structure: <m>p(x)\cdot v \coloneqq p(T)v</m>.
 </definition>
@@ -53,7 +86,7 @@ Why do we care about the module structure?
 </p>
 
 <proposition>
-If <m>V_S \cong V_T</m> as <m>C[x]</m>-modules, then <m>S</m> and 
+If <m>V_S \cong V_T</m> as <m>\mathbb{C}[x]</m>-modules, then <m>S</m> and
 <m>T</m> are similar, i.e. there exists a vector space isomorphism
 <m>P</m> such that <m>S=P^{-1}TP</m>.
 </proposition>
@@ -65,15 +98,139 @@ Suppose <m>V_S \cong V_T</m> is a module isomorphism exhibited by
 is an isomorphism of vector spaces, <m>Sv=\phi^{-1}T\phi(v)</m>.
 </proof>
 
+</section> 			<!-- Preliminaries -->
+
+<section title="The minimal polynomial">
+
+<p>
+The key point is that the finite-dimensionality of <m>V</m>
+makes <m>V_T</m> a torsion module. In fact, a single nonzero
+polynomial in <m>T</m> annihilates all of <m>V</m>.
+Once we have that, we'll defer to some commutative algebra
+facts about <m>\mathbb{C}[x]</m> to establish the existence
+of a "minimal" such polynomial.
+</p>
+
+<proposition>
+For any <m>v\in V</m>, there exists a nonzero <m>p_v(x) \in \mathbb{C}[x]</m>
+such that <m>p_v(T)v=0</m>.
+</proposition>
+<proof>
+Suppose <m>\text{dim}(V)=n</m>. Then the vectors 
+<m>\{T^i v\}_{i=0}^n</m> are linearly dependent (there are <m>n+1</m>
+of them), hence there exist <m>\{ a_i \}</m>, not all zero, such that
+<m>\sum_i a_iT^i v = 0</m>. Define 
+<m>p_v(x)\coloneqq \sum_i a_i x^i</m>.
+</proof>
+
+<proposition>
+There exists a nonzero <m>p(x) \in \mathbb{C}[x]</m> such that
+<m>p(T)v = 0</m> for all <m>v \in V</m>.
+</proposition>
+<proof>
+Given a basis <m>\{ e_i \}_{i=1}^n</m> of <m>V</m>, let
+<eq>
+p(x) \coloneqq \prod_{i=1}^n p_{e_i}(x).
+</eq>
+</proof>
+
+<proposition>
+There exists a unique monic polynomial <m>m_T(x)</m> of
+minimal degree that annihilates all of <m>V</m>.
+</proposition>
+<proof>
+We lean on commutative algebra theory here. The previous result
+established that the annihilator of <m>V_T</m> is nontrivial.
+The annihilator is an ideal in <m>\mathbb{C}[x]</m>, and
+<m>\mathbb{C}[x]</m> is a PID, hence the annihilator is generated
+by a single element. If we take it to be monic then it is unique.
+This generator is precisely <m>m_T(x)</m>.
+</proof>
+
+<p>
+This also gives the second isomorphism from the introduction.
+Evaluation <m>p(x)\mapsto p(T)</m> maps onto <m>\mathbb{C}[T]</m>
+with kernel <m>(m_T(x))</m>, so it induces the claimed isomorphism.
+</p>
+
 <definition>
-Suppose <m>(x-\lambda)^{k_\lambda}</m> is a factor of the minimal 
-polynomial. We call <m>k_\lambda</m> the <emph>nilpotency index</emph>.
+The polynomial <m>m_T(x)</m> is called the 
+<emph>minimal polynomial</emph>. Suppose
+<eq>
+  m_T(x) = \prod_\lambda (x-\lambda)^{k_\lambda}.
+</eq>
+Each <m>\lambda</m> is called an <emph>eigenvalue</emph>.
+The number <m>k_\lambda</m> will be referred to as the
+<emph>nilpotency index</emph> (associated to <m>\lambda</m>).
+</definition>
+
+<definition>
+Given an eigenvalue <m>\lambda</m>, let <m>N=T-\lambda I</m>.
+</definition>
+
+<definition>
+Given an eigenvalue <m>\lambda</m>, let 
+<m>K_i\coloneqq \ker (N^i)</m>, with the understanding that
+<m>K_0 \coloneqq \{ 0 \}</m>. 
+</definition>
+
+<p>
+Clearly we have a filtration
+<eq>
+\{ 0 \} = K_0 \subset K_1 \subset K_2 \subset \cdots
+</eq>
+</p>
+
+<proposition>
+If <m>\mu\neq\lambda</m>, then <m>T-\mu I</m> is invertible on
+<m>K_i</m> for every <m>i\geq 1</m>.
+</proposition>
+<proof>
+The idea is to write <m>T=\lambda I+N</m> and use the identity
+<eq>
+  (1-x)(1+x+x^2+\cdots+x^{i-1}) = 1-x^i.
+</eq>
+Factor <m>T-\mu I=-(\mu-\lambda)(I-N/(\mu-\lambda))</m>
+and set <m>x=N/(\mu-\lambda)</m>. On <m>K_i</m> the highest power
+vanishes, so the inverse is
+<eq>
+  -\sum_{j=0}^{i-1} \frac{N^j}{(\mu-\lambda)^{j+1}}.
+</eq>
+</proof>
+
+<proposition>
+The above filtration stabilizes exactly at <m>k_\lambda</m>, i.e.
+<m>K_i = K_{i+1}</m> if and only if <m>i \geq k_\lambda</m>.
+</proposition>
+<proof>
+Write <m>k=k_\lambda</m> and <m>m_T(x)=(x-\lambda)^k q(x)</m>.
+Every factor of <m>q(T)</m> is invertible on <m>K_{k+1}</m> by the
+preceding proposition. Since <m>N^k q(T)=0</m>, this gives
+<m>K_{k+1}=K_k</m>.
+
+<p>
+If <m>K_{k-1}=K_k</m>, then <m>q(T)V\subseteq K_k=K_{k-1}</m>,
+so we could drop one factor of <m>x-\lambda</m> from the minimal
+polynomial. And once two consecutive kernels agree, taking their
+preimages under <m>N</m> gives equality at the next level.
+</p>
+</proof>
+
+<definition>
+We refer to a nonzero <m>v \in \ker(N^i)</m> for some <m>i\geq 1</m> as a
+<emph>generalized eigenvector</emph>. When <m>i=1</m>, we call
+<m>v</m> an eigenvector. We write <m>V_\lambda \coloneqq K_k</m>
+and call this the generalized eigenspace.
 </definition>
 
 <definition>
 We write <m>r_\lambda</m> for the dimension of the eigenspace, i.e.
-<m>\text{dim}(T-\lambda I)</m>.
+<m>r_\lambda=\dim\ker(T-\lambda I)=\dim K_1</m>.
 </definition>
+
+<p>
+Clearly, each <m>V_\lambda</m> is <m>N=(T-\lambda I)</m>-invariant.
+</p>
 
 <proposition>
 <m>(N=T-\lambda I)</m>-invariance implies <m>T</m>-invariance.
@@ -82,19 +239,31 @@ We write <m>r_\lambda</m> for the dimension of the eigenspace, i.e.
 By assumption, <m>Nw\in W</m>, so <m>Tw=Nw+\lambda w \in W</m>.
 </proof>
 
-</section> 			<!-- Preliminaries -->
+</section> 			<!-- The minimal polynomial -->
 
 <section title="The inner structure">
 
+<figure style="text-align: center;">
+  <img src="/images/generalized-eigenspace-internal.svg" 
+       alt="Chains in a generalized eigenspace"/>
+  <figcaption>
+    My intuition on the chain structure. A chain is a vertical slice,
+    cyclically generated by <m>N</m>. Tops of chains are circled.
+    We can interpret the set of all dots (except zero) as
+    a basis of the generalized eigenspace (<m>K_4</m>). The nesting
+    of the filtration is also hopefully evident. We can think of
+    <m>Q_i</m> as removing the inner circles. Quotients of
+    <m>Q_i</m>, used in a proof below, isolate a single "ring".
+  </figcaption>
+</figure>
+
 <definition>
-Given an eigenvalue <m>\lambda</m>, let 
-<m>K_i\coloneqq \ker (T-\lambda I)^i</m>, with the understanding that
-<m>K_0 \coloneqq \{ 0 \}</m>. Let 
-<m>Q_{i + 1} \coloneqq K_{i + 1} / K_{i}</m>.
+Fix an eigenvalue <m>\lambda</m> and write <m>k=k_\lambda</m>.
+For <m>i\geq 1</m>, let <m>Q_i \coloneqq K_i/K_{i-1}</m>.
 </definition>
 
 <proposition>
-The induced map
+For <m>i\geq 1</m>, the induced map
 <eq>
 \begin{matrix}
 \bar{N}: Q_{i+1} \to Q_i \\
@@ -118,7 +287,7 @@ in <m>Q_{i+1}</m>.
 </proof>
 
 <p>
-So we have the following stablizing filtrations:
+So we have the following stabilizing filtrations:
 <eq>
 \begin{matrix}
   \{0\} = K_0 \subset K_1 \subset \cdots \subset K_k 
@@ -146,20 +315,18 @@ linearly independent in <m>K_{i+1}</m>.
 <p>
 Since <m>\bar{N}: Q_{i+1} \to Q_i</m> is injective, 
 <m>\{ [Nv_j] \}</m> is linearly independent in <m>Q_i</m>.
-Hence, similar to above, <m>\{Nv_j}\}</m> is linearly indepndent
+Hence, similar to above, <m>\{Nv_j\}</m> is linearly independent
 in <m>K_i</m>.
 </p>
 </proof>
 
 <definition>
-Let <m>\{ [b_{k,i}] \}_i</m> be a basis of <m>Q_k</m>, where
-<m>k</m> is the nilpotency index of the eigenvalue. Construct a
-basis of <m>Q_{k-1}</m> as follows: start with 
-<m>\{Nb_{k,i}\}</m>, which are already shown to be linearly
-independent in <m>Q_{k-1}</m>, and extend it to obtain a set
-<m>\{b_{k-1,i}\}</m> such that this is a basis of <m>Q_{k-1}</m>.
-We thus inductively define (non-canonical) bases <m>\{b_{j,i}\}</m>
-for all <m>Q_j</m>.
+Choose representatives <m>b_{k,i}\in K_k</m> of a basis of <m>Q_k</m>.
+To construct the basis at the next level, start with the vectors
+<m>Nb_{k,i}</m>. Their classes in <m>Q_{k-1}</m> are linearly
+independent, so extend those classes to a basis of <m>Q_{k-1}</m>.
+Keep <m>Nb_{k,i}</m> as the representatives of the inherited classes,
+and choose representatives for the new classes. Repeat down to <m>Q_1</m>.
 </definition>
 
 <proposition>
@@ -171,14 +338,14 @@ If
 <eq>
 \sum_{j,i} a_{j,i}b_{j,i} = 0,
 </eq>
-then applying <m>N^{k-1}</m> gives
+then applying <m>N^{k-1}</m> kills the terms below level <m>k</m> and gives
 <eq>
-\sum_i a_{k,i} b_{k,i} = 0,
+\sum_i a_{k,i} N^{k-1}b_{k,i} = 0.
 </eq>
-which implies <m>a_{k,i}=0</m> for all <m>i</m> since the
-<m>\{b_{k,i}\}</m> are linearly independent by construction.
-Induct over <m>j</m> to obtain linear independence of the whole
-set.
+Thus <m>\sum_i a_{k,i}b_{k,i}\in K_{k-1}</m>. Since the classes
+<m>[b_{k,i}]</m> are linearly independent in <m>Q_k</m>, all the
+<m>a_{k,i}</m> vanish. Repeat at each lower level <m>j</m>, applying
+<m>N^{j-1}</m>, to obtain linear independence of the whole set.
 
 <p>
 Showing that this is a basis is a matter of dimension counting.
@@ -193,11 +360,11 @@ Showing that this is a basis is a matter of dimension counting.
 </proof>
 
 <definition>
-In the above construction of the basis <m>\{ b_{j,i} \}_j</m>,
+In the above construction of the basis <m>\{ b_{j,i} \}_{j,i}</m>,
 we call <m>b_{j,i}</m> a <emph>top-of-chain</emph> if
 <m>Nb_{j',i'} \neq b_{j,i}</m> for any <m>b_{j',i'}</m>. 
 
-The collection of all such <m>b_{j,i}</m> is call the (a) 
+The collection of all such <m>b_{j,i}</m> is called a
 <emph>basis top-of-chains</emph>.
 </definition>
 
@@ -216,29 +383,23 @@ At a given level <m>j</m>, the basis top-of-chains has
 - \text{dim}( K_{j+1} ) .
 \end{align*}
 </eq> 
-elements by construction. In sum we have
+elements by construction. Summing over all levels gives
 <eq>
-\begin{align*}
-\sum_{j=1}^k 2\text{dim}( K_j ) - \text{dim}( K_{j-1} ) - \text{dim}( K_{j+1} )
-=&amp; 2\text{dim}( K_k ) - \text{dim}( K_{k-1} ) - \text{dim}( K_{k+1} ) \\ 
-&amp;+ 2\text{dim}( K_{k-1} ) - \text{dim}( K_{k-2} ) - \text{dim}( K_{k} ) \\
-&amp; + \cdots \\
-&amp; + 2\text{dim}( K_1 ) - \text{dim}( K_{0} ) - \text{dim}( K_{2} ) \\
-=&amp; \text{dim}( K_k ) - \text{dim}( K_{k+1} ) + \text{dim}( K_1 ) \\
-=&amp; \text{dim}( K_1 ).
-\end{align*}
+\sum_{j=1}^k \left(\dim Q_j-\dim Q_{j+1}\right)
+=\dim Q_1=\dim K_1,
 </eq>
+since <m>Q_{k+1}=0</m>.
 </proof>
 
 <definition>
 Let <m>v_{\lambda,i}</m> be a basis top-of-chain. Define
 <eq>
   C_{\lambda, i} \coloneqq 
-\text{span}\{ N^j v_{\lambda, i} | j>0 \}.
+\text{span}\{ N^j v_{\lambda, i} | j\geq 0 \}.
 </eq>
 (This is the cyclic subspace of <m>V_\lambda</m> generated by the 
 chain top <m>v_{\lambda, i}</m>.) We call 
-<m>l_{\lambda, i} \coloneqq |C_{\lambda, i}|</m>
+<m>l_{\lambda, i} \coloneqq \dim C_{\lambda, i}</m>
 the chain length.
 </definition>
 
@@ -269,13 +430,13 @@ There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 \begin{matrix}
 C_{\lambda, i, T} \cong 
 \frac{\mathbb{C}[x]}{(x-\lambda)^{l_{\lambda, i}}} \\
-N^j v_{\lambda, i} \mapsto (x-\lambda)^j.
+N^j v_{\lambda, i} \mapsto [(x-\lambda)^j].
 \end{matrix}
 </eq>
 </proposition>
 <proof>
-It suffices to consider polynomials of <m>(x-\lambda)</m>, due to completing
-the square. To see the intertwining action, suppose <m>F</m> is the
+It suffices to consider polynomials of <m>(x-\lambda)</m>, since every polynomial in <m>x</m> can be written
+as a polynomial in <m>x-\lambda</m>. To see the intertwining action, suppose <m>F</m> is the
 above isomorphism:
 <eq>
 \begin{align*}
@@ -283,20 +444,19 @@ F( p(x-\lambda) \cdot v )
 =&amp; F( p(N) v )
 = F \left( 
 \left( \sum_j a_j N^j \right) 
-\left( \sum_{k=0}^{l_{\lambda, i}} b_k N^k v_{\lambda, i} \right) 
+\left( \sum_{k=0}^{l_{\lambda, i}-1} b_k N^k v_{\lambda, i} \right)
 \right) \\
-=&amp; F \left( \sum_{j,k} a_j b_k N^{j+k} v_{\lambda_i} \right) \\
+=&amp; F \left( \sum_{j,k} a_j b_k N^{j+k} v_{\lambda,i} \right) \\
 =&amp; \sum_{j,k} a_j b_k (x-\lambda)^{j+k}
 = \left( \sum_j a_j (x-\lambda)^j \right)
 \left( \sum_k b_k (x-\lambda)^k \right) \\
 =&amp; p(x-\lambda) \left( \sum_k b_k (x-\lambda)^k \right) \\
-=&amp; p \cdot F(v).
+=&amp; p(x-\lambda) \cdot F(v).
 \end{align*}
 </eq>
-The dimension argument, to show the vector space argument, is 
-automatic: the 
-<m>\{ (x-\lambda)^i | 1 \leq i \leq l_{\lambda, i} \}</m> are a
-basis of the RHS.
+The map is a vector space isomorphism because it sends the chain basis
+to the classes of <m>1,(x-\lambda),\ldots,(x-\lambda)^{l_{\lambda,i}-1}</m>,
+which form a basis of the quotient.
 </proof>
 
 <proposition>
@@ -316,44 +476,29 @@ It follows.
 
 <section title="The outer structure">
 
-<proposition>
-On the generalized eigenspace <m>V_\lambda</m>, the operator
-<m>T-\mu I</m> is invertible if <m>\mu\neq\lambda</m>. In particular,
-<m>T</m> is invertible on <m>V_\lambda</m> if <m>\lambda\neq 0</m>.
-</proposition>
-<proof>
-Well
-<eq>
-  \sum_{i=0}^{k-1} \frac{1}{(\mu-\lambda)^{i+1}}N^i
-</eq>
-is an inverse. How did we get this? Well the idea is basically to
-write <m>T=\lambda I + N</m> and work the identity
-<eq>
-  (1-x)(1+x+x^2+\cdots+x^{n-1}) = 1-x^n.
-</eq>
-In our case, we want <m>N</m> to act as <m>x</m> so as to have that
-highest degree term vanish due to nilpotency. That's the larger idea:
-wherever the operator is not wholly nilpotent, it can be inverted by
-isolating the scalar part.
-</proof>
+<p>
+Since <m>V_\lambda=K_{k_\lambda}</m>, the earlier invertibility
+result applies to <m>T-\mu I</m> on <m>V_\lambda</m> whenever
+<m>\mu\neq\lambda</m>. In particular, <m>T</m> is invertible
+on <m>V_\lambda</m> when <m>\lambda\neq 0</m>.
+</p>
 
 <proposition>
-The generalized eigenspaces are disjoint; if <m>v</m> is a generalized
+Distinct generalized eigenspaces intersect only at zero. In particular, if <m>v</m> is a generalized
 eigenvector of <m>\lambda_1</m> and <m>\lambda_2</m>, then
 <m>\lambda_1 = \lambda_2</m>.
 </proposition>
 <proof>
-Suppose <m>v\in V_{\lambda_1}</m> and <m>v\in V_{\lambda_2}</m>. On
-<m>V_\lambda</m> consider <m>N_1=T-\lambda_1 I</m>. Suppose 
-<m>\lambda_1\neq\lambda_2</m>. Then <m>N_2</m> is invertible
-on <m>V_{\lambda_1}</m>. In particular, <m>N^i v \neq 0</m> for all
-<m>i</m>, contradicting <m>v \in V_{\lambda_2}</m>.
+Suppose <m>v\in V_{\lambda_1}\cap V_{\lambda_2}</m> with
+<m>\lambda_1\neq\lambda_2</m>. Then <m>T-\lambda_2 I</m>
+is invertible on <m>V_{\lambda_1}</m>, yet
+<m>(T-\lambda_2 I)^{k_{\lambda_2}}v=0</m>. Hence <m>v=0</m>.
 </proof>
 
 <definition>
 Suppose
 <eq>
-  m_T(x) = \prod_x (x-\lambda)^{k_\lambda}.
+  m_T(x) = \prod_\lambda (x-\lambda)^{k_\lambda}.
 </eq>
 Define
 <eq>
@@ -369,24 +514,25 @@ Define
 </proposition>
 <proof>
 By assumption, for any <m>v\in V</m>, <m>m_T(T)v = 0</m>. Note 
-<m>m_T(T)=(T-\lambda)^{k_\lambda}p_\lambda(T)</m>, hence 
-<m>p_\lambda(T)v\in\ker(T-\lambda)^{k_\lambda}=V_\lambda</m>.
+<m>m_T(T)=(T-\lambda I)^{k_\lambda}p_\lambda(T)</m>, hence
+<m>p_\lambda(T)v\in\ker(T-\lambda I)^{k_\lambda}=V_\lambda</m>.
 </proof>
 
 <proposition>
-There exists <m>(a_\lambda)_\lambda \in \mathbb{C}</m> such that
+There are polynomials <m>a_\lambda(x)\in\mathbb{C}[x]</m> such that
 <eq>
-  \sum_{\lambda} a_\lambda p_\lambda(T) v = v
+  \sum_{\lambda} a_\lambda(T)p_\lambda(T) v = v
 </eq>
 for all <m>v\in V</m>.
 </proposition>
 <proof>
-By construction and the coprimality of the factors, 
+If <m>V=0</m>, the empty sum already gives the identity on <m>V</m>.
+Otherwise, by construction and the coprimality of the factors,
 <m>\text{gcd}((p_\lambda(x))_\lambda) = 1</m>. Bézout says then
-that there exist nonzero <m>(a_\lambda)_\lambda \in \mathbb{C}</m>
+that there are polynomials <m>a_\lambda(x)\in\mathbb{C}[x]</m>
 such that
 <eq>
-  \sum_\lambda a_\lambda p_\lambda(x) = 1.
+  \sum_\lambda a_\lambda(x)p_\lambda(x) = 1.
 </eq>
 The result follows.
 </proof>
@@ -394,9 +540,9 @@ The result follows.
 <definition>
 Write
 <eq>
-  P_\lambda(x) \coloneqq a_\lambda p_\lambda (x),
+  P_\lambda(x) \coloneqq a_\lambda(x)p_\lambda(x),
 </eq>
-where the <m>(a_\lambda)_\lambda</m> are defined as above.
+where the <m>a_\lambda(x)</m> are the polynomials from the preceding proof.
 </definition>
 
 <definition>
@@ -423,14 +569,12 @@ so <m>v=0</m>.
 
 <p>
 <emph>Surjectivity.</emph> Consider <m>(w_\lambda)_\lambda</m> in the
-codomain. We know <m>(T-\mu)^{k_\mu}</m> is invertible on <m>V_\lambda</m>
-when <m>\mu\neq\lambda</m>, thus <m>P_\lambda(T)</m> is invertible on
-<m>V_\lambda</m>. Thus there exists <m>v_\lambda\in V_\lambda</m> such that
-<m>P_\lambda(T)=w_\lambda</m>. Furthermore, <m>P_\mu(T)v_\lambda=0</m> for
-<m>\mu\neq\lambda</m>, since it has a <m>(T-\lambda)^{k_\lambda}</m> factor.
-Hence
+codomain. For <m>\mu\neq\lambda</m>, <m>P_\mu(T)</m> kills
+<m>w_\lambda</m> because it contains the factor
+<m>(T-\lambda I)^{k_\lambda}</m>. Since the <m>P_\mu(T)</m> sum to
+the identity, <m>P_\lambda(T)w_\lambda=w_\lambda</m>. Hence
 <eq>
-  P\left( \sum_\lambda v_\lambda \right) = (w_\lambda)_\lambda.
+  P\left(\sum_\lambda w_\lambda\right)=(w_\lambda)_\lambda.
 </eq>
 </p>
 </proof>
@@ -443,7 +587,7 @@ There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 </proposition>
 <proof>
 The vector space isomorphism is established above. The direct sum gets
-its module structure componentwise from the module structure on V.
+its module structure componentwise from the module structure on <m>V_T</m>.
 This works since each <m>V_\lambda</m> is <m>T</m>-invariant. Finally,
 <eq>
 \begin{align*}
@@ -454,6 +598,11 @@ P(p(x)\cdot v) =&amp; P(p(T)v) = \left( P_\lambda(T)p(T)v \right)_\lambda \\
 \end{align*}
 </eq>
 </proof>
+
+<p>
+Combining this decomposition with the cyclic decomposition of each
+<m>V_\lambda</m> gives the Jordan decomposition stated in the introduction.
+</p>
 
 </section> <!-- The outer structure -->
 
