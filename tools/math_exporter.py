@@ -13,6 +13,7 @@ import sys
 
 from lxml import etree
 from latex2mathml.converter import convert
+from latex2mathml.exceptions import DoubleSubscriptsError
 
 
 def export_article(source: Path) -> str:
@@ -48,12 +49,19 @@ def export_article(source: Path) -> str:
             if len(element) or not element.text or not element.text.strip():
                 raise ValueError(f"line {element.sourceline}: <{element.tag}> needs TeX text")
             display = "block" if element.tag == "eq" else "inline"
+            tex = element.text.strip()
             try:
-                mathml = convert(element.text.strip(), display=display)
+                mathml = convert(tex, display=display)
                 math = etree.fromstring(mathml.encode("utf-8"))
             except Exception as exc:
+                reason = type(exc).__name__
+                if isinstance(exc, DoubleSubscriptsError):
+                    reason = "double subscript (combine the indices or group the base)"
+                elif str(exc):
+                    reason += f": {exc}"
                 raise ValueError(
-                    f"line {element.sourceline}: could not convert <{element.tag}>: {exc}"
+                    f"line {element.sourceline}: could not convert <{element.tag}>: {reason}\n"
+                    f"  TeX: {tex}"
                 ) from exc
             replacement = math
             if display == "block":
