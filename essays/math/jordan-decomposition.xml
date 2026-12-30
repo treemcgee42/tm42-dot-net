@@ -36,7 +36,7 @@ of extensions and intuition, so I figured it best to keep the scope
 here self-contained on the main decomposition theorem itself:
 </p>
 
-<theorem>
+<theorem label="jordan-decomposition">
 There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 <eq>
   V_T \cong 
@@ -58,7 +58,7 @@ Almost incidental to the full Jordan decomposition, but interesting
 in its own right, is the following:
 </p>
 
-<theorem>
+<theorem label="operator-algebra">
 There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 <eq>
   \mathbb{C}[T] \cong \frac{\mathbb{C}[x]}{m_T(x)}.
@@ -111,7 +111,7 @@ facts about <m>\mathbb{C}[x]</m> to establish the existence
 of a "minimal" such polynomial.
 </p>
 
-<proposition>
+<proposition label="vector-annihilator">
 For any <m>v\in V</m>, there exists a nonzero <m>p_v(x) \in \mathbb{C}[x]</m>
 such that <m>p_v(T)v=0</m>.
 </proposition>
@@ -123,23 +123,24 @@ of them), hence there exist <m>\{ a_i \}</m>, not all zero, such that
 <m>p_v(x)\coloneqq \sum_i a_i x^i</m>.
 </proof>
 
-<proposition>
+<proposition label="operator-annihilator">
 There exists a nonzero <m>p(x) \in \mathbb{C}[x]</m> such that
 <m>p(T)v = 0</m> for all <m>v \in V</m>.
 </proposition>
 <proof>
-Given a basis <m>\{ e_i \}_{i=1}^n</m> of <m>V</m>, let
+Given a basis <m>\{ e_i \}_{i=1}^n</m> of <m>V</m>, take the polynomials
+<m>p_{e_i}(x)</m> from <ref to="vector-annihilator"/> and let
 <eq>
 p(x) \coloneqq \prod_{i=1}^n p_{e_i}(x).
 </eq>
 </proof>
 
-<proposition>
+<proposition label="minimal-polynomial">
 There exists a unique monic polynomial <m>m_T(x)</m> of
 minimal degree that annihilates all of <m>V</m>.
 </proposition>
 <proof>
-We lean on commutative algebra theory here. The previous result
+We lean on commutative algebra theory here. <ref to="operator-annihilator"/>
 established that the annihilator of <m>V_T</m> is nontrivial.
 The annihilator is an ideal in <m>\mathbb{C}[x]</m>, and
 <m>\mathbb{C}[x]</m> is a PID, hence the annihilator is generated
@@ -148,7 +149,7 @@ This generator is precisely <m>m_T(x)</m>.
 </proof>
 
 <p>
-This also gives the second isomorphism from the introduction.
+This also gives the isomorphism in <ref to="operator-algebra"/>.
 Evaluation <m>p(x)\mapsto p(T)</m> maps onto <m>\mathbb{C}[T]</m>
 with kernel <m>(m_T(x))</m>, so it induces the claimed isomorphism.
 </p>
@@ -181,7 +182,7 @@ Clearly we have a filtration
 </eq>
 </p>
 
-<proposition>
+<proposition label="invertibility-on-kernels">
 If <m>\mu\neq\lambda</m>, then <m>T-\mu I</m> is invertible on
 <m>K_i</m> for every <m>i\geq 1</m>.
 </proposition>
@@ -198,20 +199,20 @@ vanishes, so the inverse is
 </eq>
 </proof>
 
-<proposition>
+<proposition label="kernel-stabilization">
 The above filtration stabilizes exactly at <m>k_\lambda</m>, i.e.
 <m>K_i = K_{i+1}</m> if and only if <m>i \geq k_\lambda</m>.
 </proposition>
 <proof>
 Write <m>k=k_\lambda</m> and <m>m_T(x)=(x-\lambda)^k q(x)</m>.
-Every factor of <m>q(T)</m> is invertible on <m>K_{k+1}</m> by the
-preceding proposition. Since <m>N^k q(T)=0</m>, this gives
+Every factor of <m>q(T)</m> is invertible on <m>K_{k+1}</m> by
+<ref to="invertibility-on-kernels"/>. Since <m>N^k q(T)=0</m>, this gives
 <m>K_{k+1}=K_k</m>.
 
 <p>
 If <m>K_{k-1}=K_k</m>, then <m>q(T)V\subseteq K_k=K_{k-1}</m>,
 so we could drop one factor of <m>x-\lambda</m> from the minimal
-polynomial. And once two consecutive kernels agree, taking their
+polynomial, contradicting <ref to="minimal-polynomial"/>. And once two consecutive kernels agree, taking their
 preimages under <m>N</m> gives equality at the next level.
 </p>
 </proof>
@@ -232,7 +233,7 @@ We write <m>r_\lambda</m> for the dimension of the eigenspace, i.e.
 Clearly, each <m>V_\lambda</m> is <m>N=(T-\lambda I)</m>-invariant.
 </p>
 
-<proposition>
+<proposition label="invariant-subspaces">
 <m>(N=T-\lambda I)</m>-invariance implies <m>T</m>-invariance.
 </proposition>
 <proof>
@@ -262,7 +263,7 @@ Fix an eigenvalue <m>\lambda</m> and write <m>k=k_\lambda</m>.
 For <m>i\geq 1</m>, let <m>Q_i \coloneqq K_i/K_{i-1}</m>.
 </definition>
 
-<proposition>
+<proposition label="quotient-injection">
 For <m>i\geq 1</m>, the induced map
 <eq>
 \begin{matrix}
@@ -287,7 +288,8 @@ in <m>Q_{i+1}</m>.
 </proof>
 
 <p>
-So we have the following stabilizing filtrations:
+By <ref to="kernel-stabilization"/> and <ref to="quotient-injection"/>,
+we have the following stabilizing filtrations:
 <eq>
 \begin{matrix}
   \{0\} = K_0 \subset K_1 \subset \cdots \subset K_k 
@@ -313,14 +315,14 @@ By a general property of linear maps, and since the quotient
 linearly independent in <m>K_{i+1}</m>.
 
 <p>
-Since <m>\bar{N}: Q_{i+1} \to Q_i</m> is injective, 
+Since <m>\bar{N}: Q_{i+1} \to Q_i</m> is injective by <ref to="quotient-injection"/>,
 <m>\{ [Nv_j] \}</m> is linearly independent in <m>Q_i</m>.
 Hence, similar to above, <m>\{Nv_j\}</m> is linearly independent
 in <m>K_i</m>.
 </p>
 </proof>
 
-<definition>
+<definition label="chain-basis-construction">
 Choose representatives <m>b_{k,i}\in K_k</m> of a basis of <m>Q_k</m>.
 To construct the basis at the next level, start with the vectors
 <m>Nb_{k,i}</m>. Their classes in <m>Q_{k-1}</m> are linearly
@@ -329,7 +331,7 @@ Keep <m>Nb_{k,i}</m> as the representatives of the inherited classes,
 and choose representatives for the new classes. Repeat down to <m>Q_1</m>.
 </definition>
 
-<proposition>
+<proposition label="chain-basis">
 The set <m>\{b_{j,i}\}_{j,i}</m> is linearly independent and a basis
 for <m>V_\lambda</m>.
 </proposition>
@@ -360,7 +362,7 @@ Showing that this is a basis is a matter of dimension counting.
 </proof>
 
 <definition>
-In the above construction of the basis <m>\{ b_{j,i} \}_{j,i}</m>,
+In the basis <m>\{ b_{j,i} \}_{j,i}</m> from <ref to="chain-basis-construction"/>,
 we call <m>b_{j,i}</m> a <emph>top-of-chain</emph> if
 <m>Nb_{j',i'} \neq b_{j,i}</m> for any <m>b_{j',i'}</m>. 
 
@@ -368,7 +370,7 @@ The collection of all such <m>b_{j,i}</m> is called a
 <emph>basis top-of-chains</emph>.
 </definition>
 
-<proposition>
+<proposition label="chain-count">
 A basis top-of-chains has <m>r_\lambda=\text{dim}(K_1)</m> 
 elements.
 </proposition>
@@ -403,15 +405,15 @@ chain top <m>v_{\lambda, i}</m>.) We call
 the chain length.
 </definition>
 
-<proposition>
+<proposition label="chain-invariance">
 Each <m>C_{\lambda, i}</m> is <m>N</m>- and <m>T</m>-invariant.
 </proposition>
 <proof>
 By construction, the basis of <m>C_{\lambda, i}</m> is 
-<m>N</m>-invariant. Hence <m>T</m>-invariant.
+<m>N</m>-invariant. Hence <m>T</m>-invariant by <ref to="invariant-subspaces"/>.
 </proof>
 
-<proposition>
+<proposition label="chain-direct-sum">
 There is a vector space isomorphism 
 <eq>
 \begin{matrix}
@@ -421,10 +423,11 @@ V_\lambda \cong \bigoplus\limits_{i=1}^{r_\lambda} C_{\lambda, i} \\
 </eq>
 </proposition>
 <proof>
-This is almost immediate by construction.
+The basis from <ref to="chain-basis"/> splits into chains, with
+<ref to="chain-count"/> giving the number of summands.
 </proof>
 
-<proposition>
+<proposition label="cyclic-module">
 There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 <eq>
 \begin{matrix}
@@ -459,7 +462,7 @@ to the classes of <m>1,(x-\lambda),\ldots,(x-\lambda)^{l_{\lambda,i}-1}</m>,
 which form a basis of the quotient.
 </proof>
 
-<proposition>
+<proposition label="inner-decomposition">
 There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 <eq>
 V_{\lambda, T} 
@@ -469,7 +472,8 @@ V_{\lambda, T}
 </eq>
 </proposition>
 <proof>
-It follows.
+The direct sum in <ref to="chain-direct-sum"/> is a module decomposition
+by <ref to="chain-invariance"/>. Apply <ref to="cyclic-module"/> to each summand.
 </proof>
 
 </section> 			<!-- The inner structure -->
@@ -477,8 +481,8 @@ It follows.
 <section title="The outer structure">
 
 <p>
-Since <m>V_\lambda=K_{k_\lambda}</m>, the earlier invertibility
-result applies to <m>T-\mu I</m> on <m>V_\lambda</m> whenever
+Since <m>V_\lambda=K_{k_\lambda}</m>, <ref to="invertibility-on-kernels"/>
+applies to <m>T-\mu I</m> on <m>V_\lambda</m> whenever
 <m>\mu\neq\lambda</m>. In particular, <m>T</m> is invertible
 on <m>V_\lambda</m> when <m>\lambda\neq 0</m>.
 </p>
@@ -518,7 +522,7 @@ By assumption, for any <m>v\in V</m>, <m>m_T(T)v = 0</m>. Note
 <m>p_\lambda(T)v\in\ker(T-\lambda I)^{k_\lambda}=V_\lambda</m>.
 </proof>
 
-<proposition>
+<proposition label="bezout-identity">
 There are polynomials <m>a_\lambda(x)\in\mathbb{C}[x]</m> such that
 <eq>
   \sum_{\lambda} a_\lambda(T)p_\lambda(T) v = v
@@ -542,7 +546,8 @@ Write
 <eq>
   P_\lambda(x) \coloneqq a_\lambda(x)p_\lambda(x),
 </eq>
-where the <m>a_\lambda(x)</m> are the polynomials from the preceding proof.
+where the <m>a_\lambda(x)</m> are the polynomials constructed in the proof
+of <ref to="bezout-identity"/>.
 </definition>
 
 <definition>
@@ -555,7 +560,7 @@ Define
 </eq>
 </definition>
 
-<proposition>
+<proposition label="outer-vector-decomposition">
 <m>P</m> is an isomorphism of vector spaces.
 </proposition>
 <proof>
@@ -579,14 +584,14 @@ the identity, <m>P_\lambda(T)w_\lambda=w_\lambda</m>. Hence
 </p>
 </proof>
 
-<proposition>
+<proposition label="outer-decomposition">
 There is an isomorphism of <m>\mathbb{C}[x]</m>-modules
 <eq>
   V_T \cong \bigoplus\limits_\lambda V_{\lambda,T}.
 </eq>
 </proposition>
 <proof>
-The vector space isomorphism is established above. The direct sum gets
+The vector space isomorphism is established in <ref to="outer-vector-decomposition"/>. The direct sum gets
 its module structure componentwise from the module structure on <m>V_T</m>.
 This works since each <m>V_\lambda</m> is <m>T</m>-invariant. Finally,
 <eq>
@@ -600,8 +605,9 @@ P(p(x)\cdot v) =&amp; P(p(T)v) = \left( P_\lambda(T)p(T)v \right)_\lambda \\
 </proof>
 
 <p>
-Combining this decomposition with the cyclic decomposition of each
-<m>V_\lambda</m> gives the Jordan decomposition stated in the introduction.
+Combining <ref to="outer-decomposition"/> with the cyclic decomposition
+of each <m>V_\lambda</m> in <ref to="inner-decomposition"/> gives
+the Jordan decomposition in <ref to="jordan-decomposition"/>.
 </p>
 
 </section> <!-- The outer structure -->

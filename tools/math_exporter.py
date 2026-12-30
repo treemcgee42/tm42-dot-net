@@ -9,6 +9,7 @@
 
 import argparse
 from pathlib import Path
+import re
 import sys
 
 from lxml import etree
@@ -28,9 +29,14 @@ def export_article(source: Path) -> str:
 
     section_numbers = {}
     statement_counts = {None: 0}
+    targets = {}
+    references = []
+    ids = {element.get("id") for element in root.iter() if "id" in element.attrib}
     for element in list(root.iterdescendants()):
+        reference_text = None
         if element.tag == "section" and "title" in element.attrib:
             section_number = len(section_numbers) + 1
+            reference_text = f"Section {section_number}"
             section_numbers[element] = section_number
             statement_counts[element] = 0
             heading = etree.Element("h2")
@@ -44,6 +50,7 @@ def export_article(source: Path) -> str:
             element.set("class", " ".join(filter(None, (element.get("class"), css_class))))
             element.tag = "section"
             if kind == "proof":
+                reference_text = "Proof"
                 etree.SubElement(element, "span", {"class": "qed"}).text = "■"
             else:
                 section = next(
@@ -54,11 +61,16 @@ def export_article(source: Path) -> str:
                 number = str(statement_counts[section])
                 if section is not None:
                     number = f"{section_numbers[section]}.{number}"
-                label = etree.Element("strong")
-                label.text = f"{kind.capitalize()} {number}."
-                label.tail = " " + (element.text or "")
+                reference_text = f"{kind.capitalize()} {number}"
+                heading = etree.Element("strong")
+                heading.text = f"{reference_text}."
+                heading.tail = " " + (element.text or "")
                 element.text = None
-                element.insert(0, label)
+                element.insert(0, heading)
+        elif element.tag == "ref":
+            if len(element) or (element.text or "").strip():
+                raise ValueError(f"line {element.sourceline}: <ref> must be empty")
+            references.append(element)
         elif element.tag in ("m", "eq"):
             if len(element) or not element.text or not element.text.strip():
                 raise ValueError(f"line {element.sourceline}: <{element.tag}> needs TeX text")
@@ -83,6 +95,26 @@ def export_article(source: Path) -> str:
                 replacement.append(math)
             replacement.tail = element.tail
             element.getparent().replace(element, replacement)
+
+        if reference_text is not None and "label" in element.attrib:
+            target = element.attrib.pop("label")
+            if not re.fullmatch(r"[A-Za-z0-9_.:-]+", target):
+                raise ValueError(f"line {element.sourceline}: invalid label {target!r}")
+            if target in targets or target in ids:
+                raise ValueError(f"line {element.sourceline}: duplicate anchor {target!r}")
+            if "id" in element.attrib:
+                raise ValueError(f"line {element.sourceline}: use either label or id")
+            element.set("id", target)
+            targets[target] = reference_text
+
+    for reference in references:
+        target = reference.get("to")
+        if target not in targets:
+            raise ValueError(f"line {reference.sourceline}: unknown <ref> target {target!r}")
+        reference.tag = "a"
+        del reference.attrib["to"]
+        reference.set("href", f"#{target}")
+        reference.text = targets[target]
 
     root.tag = "article"
     del root.attrib["version"]

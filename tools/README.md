@@ -32,3 +32,19 @@ numbered heading. Definitions, propositions, and theorems share a counter
 within their nearest titled section. For example, the first statement in
 section 2 could be “Proposition 2.1.” Statements outside titled sections
 share a separate sequence starting at 1. Proofs are unnumbered.
+
+Give a definition, proposition, theorem, proof, or titled section a unique
+`label` to link to it from elsewhere in the same article.
+
+```xml
+<p>We will use <ref to="similarity"/> below.</p>
+<proposition label="similarity">
+  Similar matrices have the same characteristic polynomial.
+</proposition>
+```
+
+The exporter turns the reference into a link with the target's current
+number, such as “Proposition 2.1”, or “Proof” for an unnumbered proof.
+References can appear before or after the target. Labels can contain ASCII
+letters, digits, underscores, hyphens, periods, and colons. The exporter
+reports duplicate anchors and unresolved targets with their source line.
