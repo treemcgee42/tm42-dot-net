@@ -14,6 +14,11 @@ h1, h2, h3 {
 	line-height: 1.2;
 }
 
+figure img {
+	max-inline-size: 100%;
+	block-size: auto;
+}
+
 .math-statement, .proof {
 	margin-block: 1.25em;
 }
