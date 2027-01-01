@@ -9,7 +9,90 @@
 </head>
 <body>
 
-<!--- WHY ISAS AREN'T MIMD-AWARE ------------------------------------>
+<!-- MECHANICS OF A SOFTWARE CLOCK -->
+
+<article class="entry investigation" id="mae-1">
+<header>
+  <div class="entry-meta">
+    <span class="classification">ADNA / MAISON</span>
+    <span class="serial">003</span>
+  </div>
+  <h2>Mechanics of a software clock</h2>
+</header>
+
+<p>
+Mechanical horology attempts to track time using the energy in a coiled
+mainspring. That is, in a sense, its
+<em>fundamental mechanic</em>: the physics from which the study
+starts. This is in contrast to quartz horology, for example, which
+derives from the resonance frequency of a quartz crystal.
+</p>
+
+<p>
+Software clocks, similarly, start from different fundamental mechanics.
+Operating systems usually provide APIs to retrieve the current time,
+so for some programs that's their fundamental mechanic. The operating
+system itself may look at certain CPU registers to keep track of time,
+so in that sense the CPU timing hardware is the fundamental mechanic.
+We may also look at the network; that's another fundamental mechanic.
+But what is the software analogue of mechanical horology?
+</p>
+
+<p>
+For a userland program, the only intrinsic notion of time is that
+instructions are executed sequentially. Manual "calibration" by a user
+could assign an amount of time to a certain sequence of
+instructions. If that sequence ultimately increments a counter, then
+we can deduce time elapsed.
+</p>
+
+<p>
+The main complication is that calibration logic, as well as the logic
+to actually display the time, may impact our calibration. Indeed, any
+sort of branching in the instruction sequence will almost certainly
+impact the amount of time that sequence takes to execute. Compiler 
+optimizations, the amount of time the ALU actually takes to perform
+an arithmetic operation, and more can all impact time.
+</p>
+
+<p>
+This suggests having an independent "oscillator thread" whose logic is
+simple and unbranching. Its only role is to update a counter in a
+loop. A separate thread is then able to have more complex logic
+without (directly) affecting the counter.
+</p>
+
+<p>
+The operating system scheduler is the main source of difficulty now.
+There is no guarantee that it will schedule our oscillator thread
+exactly how it did when we were calibrating. Indeed, the CPU load
+demanded by the calibration / rendering thread may impact how the
+oscillator thread is scheduled. And we certainly can't expect the
+clock to remain accurate if the user proceeds to do other work on
+their machine.  That could be mitigated with periodic recalibration,
+but in principle that defeats the purpose (since it would require
+introducing an external time reference).
+</p>
+
+<p>
+MAISON ADNA presents its experimental caliber 1, MAE1, which
+implements the methodology described above. We don't have precise
+measurements, but anecdotally have observed around +70 ms
+deviation over 5 minutes. The initial calibration and deviation
+recording are included in the source reference.
+</p>
+
+<p>
+Source: <a href="adna/mae-1/main.c">main.c</a>,
+<a href="adna/mae-1/Makefile">Makefile</a>,
+<a href="adna/mae-1.tar.gz">tar.gz</a>
+</p>
+
+<footer>
+  <time datetime="2027-01-01">2027.01.01</time>
+  <span class="status">Experimental</span>
+</footer>
+</article>
 
 <!--- SELECTIVELY SHARED HEAP --------------------------------------->
 

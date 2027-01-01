@@ -15,10 +15,13 @@ UV ?= uv
 IMAGES := $(wildcard images/*)
 IMAGES_OUT := $(patsubst images/%,out/images/%,$(IMAGES))
 
+MAE_1_SOURCE := adna/mae-1/main.c adna/mae-1/Makefile
+ADNA_OUT := $(addprefix out/,$(MAE_1_SOURCE)) out/adna/mae-1.tar.gz
+
 .PHONY: all
 .DELETE_ON_ERROR:
 
-all: $(ROOT_HTML_OUT) $(ROOT_CSS_OUT) $(JOURNAL_OUT) $(ESSAYS_OUT) $(MATH_ESSAYS_OUT) $(IMAGES_OUT)
+all: $(ROOT_HTML_OUT) $(ROOT_CSS_OUT) $(JOURNAL_OUT) $(ESSAYS_OUT) $(MATH_ESSAYS_OUT) $(IMAGES_OUT) $(ADNA_OUT)
 
 $(ROOT_HTML_OUT): out/%.html: %.html
 	mkdir -p out
@@ -43,3 +46,11 @@ out/essays/math/%.html: essays/math/%.xml $(MATH_EXPORTER) | out/math_style.css
 $(IMAGES_OUT): out/images/%: images/%
 	mkdir -p out/images
 	cp $< $@
+
+out/adna/%: adna/%
+	mkdir -p "$(@D)"
+	cp "$<" "$@"
+
+out/adna/mae-1.tar.gz: $(MAE_1_SOURCE)
+	mkdir -p "$(@D)"
+	COPYFILE_DISABLE=1 tar -czf "$@" -C adna $(patsubst adna/%,%,$^)

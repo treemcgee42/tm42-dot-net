@@ -22,6 +22,16 @@ body {
     padding: 0 1.5rem;
 }
 
+a {
+    color: var(--phosphor);
+    text-underline-offset: 0.18em;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--amber);
+}
+
 /* Common archive entry */
 
 .entry {
